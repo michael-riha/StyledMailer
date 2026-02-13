@@ -1,0 +1,36 @@
+services:
+  styled-mailer:
+    build: .
+    # entrypoint: tail -f /dev/null #DEBUG can be used for debugging running container in a loop to attach to shell ! disable `command`if 👆 !
+    command: ["npm", "run", "debug:start"]
+    ports:
+      - "8082:8080"
+      - "9229:9229"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # local-reply: SMTP server for local development and testing
+    # networks:
+    #   - default
+      # - local-smtp
+    # environment:
+    #   - NODE_ENV=development
+    env_file: ".env"
+    volumes:
+      - ./src:/usr/src/app/src
+      - ./package.json:/usr/src/app/package.json
+      - /usr/src/app/node_modules
+      - ./tests:/usr/src/app/tests
+
+  smtp-server:
+    image: djfarrelly/maildev:1.0.0-rc2 # https://github.com/maildev/maildev/blob/master/docs/docker.md
+    # environment: # https://github.com/maildev/maildev#:~:text=Environment%20variable
+    #   - name=value
+    ports:
+      - '8083:80'
+      # - '25'
+
+# local-reply: SMTP server for local development and testing
+# networks:
+#   local-smtp:
+#     external: true
+#     name: local-smtp  # Match the explicit name of the other project
