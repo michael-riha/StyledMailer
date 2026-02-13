@@ -2,10 +2,10 @@ name: Deploy multi-arch (AMD64 and ARM64) as one image to Dockerhub
 on:
   push:
     branches:
-      - master
+      - main
 
 env:
-  IMAGE_NAME: oracle-oci-k8s-all-in-one
+  IMAGE_NAME: styled-mailer
   DOCKERHUB_USER: miriha
 
 jobs:
