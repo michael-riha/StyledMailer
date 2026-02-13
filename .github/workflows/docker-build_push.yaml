@@ -36,7 +36,7 @@ jobs:
       with:
         platforms: linux/amd64, linux/arm64
         context: .
-        file: docker/Dockerfile.aio
+        file: ./Dockerfile
         push: true
         tags: ${{ env.DOCKERHUB_USER }}/${{ env.IMAGE_NAME }}:latest
         # labels: ${{ steps.meta.outputs.labels }}
